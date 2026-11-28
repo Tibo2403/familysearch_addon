@@ -6,7 +6,7 @@ FamilySearch Addon is an experimental FastAPI and Streamlit project for extracti
 
 ## Features
 
-- Upload scanned birth, marriage, or death records.
+- Upload a scanned birth record and review the extracted name, gender, birth date and birthplace.
 - Extract structured fields from images through an OCR/LLM pipeline.
 - Convert extracted birth-record data to GEDCOM.
 - Provide a Streamlit interface for manual testing.
@@ -25,35 +25,32 @@ The current extraction implementation calls an Ollama LLaVA model at `http://loc
 
 ## Setup
 
-```bash
+Run the commands from the repository root. CI uses Python 3.11.
+
+**Windows PowerShell**
+
+```powershell
 python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-On Linux or macOS:
+**Linux or macOS**
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-## Run Locally
+## Run locally
 
-Start the API:
+1. Start Ollama locally and download the model with `ollama pull llava`. The extractor sends images to the local service on port 11434.
+2. With the virtual environment active, run `python -m backend.main`. Open the [interactive API documentation](http://127.0.0.1:8000/docs) to check that the server is ready.
+3. Open another terminal in the same directory, activate the same environment, and run `python -m streamlit run streamlit_app/main.py`.
+4. Open the URL printed by Streamlit. Choose a PNG or JPEG birth record and select **Process with backend** to see the extracted JSON and GEDCOM.
 
-```bash
-python backend/main.py
-```
-
-Start the Streamlit UI in another terminal:
-
-```bash
-streamlit run streamlit_app/main.py
-```
-
-The Streamlit app reads the API URL from `API_URL`, defaulting to `http://localhost:8000`.
+The UI uses `http://localhost:8000` by default. Set `API_URL` in the UI terminal if the API runs elsewhere.
 
 ## Tests
 
@@ -83,11 +80,11 @@ The test suite covers:
 
 ## Portfolio Assets
 
-- `docs/portfolio.md` explains the project in recruiter/client terms.
-- `docs/demo-media.md` lists screenshots and GIFs to capture.
-- `docs/issue-backlog.md` contains ready-to-create GitHub issues.
-- `examples/` contains safe demo placeholders.
-- `CHANGELOG.md` tracks release notes.
+- [docs/portfolio.md](docs/portfolio.md) explains the project in recruiter/client terms.
+- [docs/demo-media.md](docs/demo-media.md) lists screenshots and GIFs to capture.
+- [docs/issue-backlog.md](docs/issue-backlog.md) contains ready-to-create GitHub issues.
+- [examples/](examples/) contains safe demo placeholders.
+- [CHANGELOG.md](CHANGELOG.md) tracks release notes.
 
 ## Roadmap
 

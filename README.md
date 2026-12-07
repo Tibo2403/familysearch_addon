@@ -2,26 +2,7 @@
 
 [![Python Tests](https://github.com/Tibo2403/familysearch_addon/actions/workflows/tests.yml/badge.svg)](https://github.com/Tibo2403/familysearch_addon/actions/workflows/tests.yml)
 
-FamilySearch Addon is an experimental FastAPI and Streamlit project for extracting genealogical data from civil records and converting it to GEDCOM.
-
-## Features
-
-- Upload a scanned birth record and review the extracted name, gender, birth date and birthplace.
-- Extract structured fields from images through an OCR/LLM pipeline.
-- Convert extracted birth-record data to GEDCOM.
-- Provide a Streamlit interface for manual testing.
-- Keep the extraction function isolated so it can be replaced by better OCR or FamilySearch integrations later.
-
-## Current Architecture
-
-```text
-backend/main.py          FastAPI upload endpoint and LLaVA extraction wrapper
-streamlit_app/main.py    Streamlit UI for upload and result preview
-src/familysearch_addon/  GEDCOM conversion helpers
-tests/                   API, extraction, and GEDCOM tests
-```
-
-The current extraction implementation calls an Ollama LLaVA model at `http://localhost:11434/api/generate`. Tests mock that call, so CI does not require Ollama.
+Upload a scanned birth record in Streamlit to extract the person's name, gender, birth date and birthplace. The local FastAPI service uses Ollama with LLaVA to return structured JSON and a GEDCOM record for review. Direct integration with FamilySearch is on the roadmap.
 
 ## Setup
 
@@ -51,6 +32,17 @@ python -m pip install -r requirements.txt
 4. Open the URL printed by Streamlit. Choose a PNG or JPEG birth record and select **Process with backend** to see the extracted JSON and GEDCOM.
 
 The UI uses `http://localhost:8000` by default. Set `API_URL` in the UI terminal if the API runs elsewhere.
+
+## Current Architecture
+
+```text
+backend/main.py          FastAPI upload endpoint and LLaVA extraction wrapper
+streamlit_app/main.py    Streamlit UI for upload and result preview
+src/familysearch_addon/  GEDCOM conversion helpers
+tests/                   API, extraction, and GEDCOM tests
+```
+
+The current extraction implementation calls an Ollama LLaVA model at `http://localhost:11434/api/generate`. Tests mock that call, so CI does not require Ollama.
 
 ## Tests
 
